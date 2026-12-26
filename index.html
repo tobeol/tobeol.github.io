@@ -16,28 +16,28 @@ h1{margin:0;font-size:22px;line-height:1.3;font-weight:800;letter-spacing:-.02em
 .oops{padding:8px 14px;border-radius:14px;background:#ffe9e2;color:#a83a3a;font-weight:700}
 .go,.low{display:grid;place-items:center;min-height:52px;padding:6px 34px;border-radius:99px;border:3px solid var(--line);background:linear-gradient(#ffe38c,#ffc84f);box-shadow:0 4px 0 var(--line);color:inherit;font-family:inherit;font-size:19px;font-weight:800;line-height:1.2;text-decoration:none;cursor:pointer}
 .low{min-height:44px;padding:4px 22px;border-width:2px;background:#fff;box-shadow:0 3px 0 var(--line);font-size:15px;font-weight:700}
-:is(.go,.low,#other):active{transform:translateY(3px);box-shadow:none}:is(.go,.low,#other):focus-visible,#choose:focus-within{outline:3px solid #5b8df0;outline-offset:3px}
+:is(.go,.low,#other,#new):active{transform:translateY(3px);box-shadow:none}:is(.go,.low,#other,#new):focus-visible,#choose:focus-within{outline:3px solid #5b8df0;outline-offset:3px}
 input{position:absolute;width:1px;height:1px;opacity:0}
 ol{margin:0;padding:0;list-style:none;counter-reset:n;display:grid;gap:8px;text-align:left}li{counter-increment:n;display:grid;grid-template-columns:26px 1fr;gap:9px;align-items:start}li:before{content:counter(n);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#ffd76b;border:2px solid var(--line);font-weight:800;font-size:14px;line-height:1}
 li{text-wrap:balance}b{white-space:nowrap;font-weight:800}li small{display:block;font-size:13px;line-height:1.5;color:#7b625c}
 li svg{height:22px;padding:2px 5px;border-radius:7px;background:#efe6f7;vertical-align:-5px;fill:none;stroke:#4a3b78;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}small svg{height:19px;padding:2px 4px}li .dots{stroke-width:4}
 details{width:100%;font-size:13px;color:#7b625c}summary{min-height:40px;display:grid;place-items:center;list-style:none;text-decoration:underline;text-underline-offset:3px;cursor:pointer}summary::-webkit-details-marker{display:none}
-#busy{background:none;border:0;box-shadow:none;color:#fff8e6;font-weight:700;font-size:17px}#busy i{width:150px;height:12px;border-radius:9px;border:2px solid #fff8e6;overflow:hidden}#busy i:before{content:'';display:block;width:40%;height:100%;background:#ffc84f;border-radius:9px;animation:go 1.1s ease-in-out infinite alternate}@keyframes go{to{transform:translateX(150%)}}
-#other{position:absolute;top:calc(max(var(--t),2px) + 7px);left:calc(max(var(--l),4px) + 6px);min-height:42px;padding:0 15px;border:2px solid var(--line);border-radius:99px;background:#fffdf2;box-shadow:0 2px 0 var(--line);color:inherit;font-family:inherit;font-size:14px;font-weight:700;line-height:1;cursor:pointer}#other.under{margin-top:54px}
+#busy{background:none;border:0;box-shadow:none;color:#fff8e6;font-weight:700;font-size:17px}#busy .low{color:var(--line);margin-top:8px}.sam span{display:inline-block}#busy i{width:150px;height:12px;border-radius:9px;border:2px solid #fff8e6;overflow:hidden}#busy i:before{content:'';display:block;width:40%;height:100%;background:#ffc84f;border-radius:9px;animation:go 1.1s ease-in-out infinite alternate}@keyframes go{to{transform:translateX(150%)}}
+#other,#new{position:absolute;top:calc(max(var(--t),2px) + 7px);left:calc(max(var(--l),4px) + 6px);min-height:42px;padding:0 15px;border:2px solid var(--line);border-radius:99px;background:#fffdf2;box-shadow:0 2px 0 var(--line);color:inherit;font-family:inherit;font-size:14px;font-weight:700;line-height:1;cursor:pointer}#other.under{margin-top:54px}#new{top:calc(max(var(--t),2px) + 57px);background:linear-gradient(#ffe38c,#ffc84f)}#other.under~#new{margin-top:54px}#busy.part i:before{width:var(--p,0%);animation:none}
 #note{position:absolute;left:calc(max(var(--l),4px) + 6px);top:calc(var(--t) + 62px);max-width:min(20em,calc(100% - 28px));padding:9px 15px;border:2px solid var(--line);border-radius:16px;background:#fffdf2;pointer-events:none;font-weight:700;font-size:14px;line-height:1.45}
 @media (max-height:420px){.card{gap:8px;padding:13px 20px 12px;width:min(34em,100%)}h1{font-size:20px}#note{max-width:15em}ol{gap:5px}.go{min-height:48px}}
 </style></head>
 <body>
 <main>
 <section class="card" id="inside" hidden><h1>바깥 브라우저로 열어 줘!</h1><p>메신저 안의 작은 창에서는 게임이 오래 남지 않아.</p><a class="go" id="out">바깥에서 열기</a><p class="s">안 열리면 화면 구석의 메뉴에서 ‘<span class="b">Safari</span>로 열기’를 눌러.</p><button class="low stay">그냥 여기서 열래</button></section>
-<section class="card" id="home" hidden><h1>먼저 홈 화면에 놓아 줘!</h1><ol><li><span class="way27">주소 왼쪽의 <svg viewBox="0 0 21 21" role="img" aria-label="줄 세 개"><path d="M2.500 5h16M2.500 10.500h16M2.500 16h10"/></svg> 버튼을 누르고 <b>‘공유’</b>를 골라.<small>공유 <svg viewBox="0 0 19 21" role="img" aria-label="네모에서 화살표가 나오는"><path d="M6.500 5L9.500 2l3 3M9.500 2v11M5.500 8.500H3V19h13V8.500h-2.500"/></svg> 버튼이 바로 보이면 그걸 눌러.</small></span><span class="way26">주소 오른쪽의 <svg class="dots" viewBox="0 0 21 21" role="img" aria-label="점 세 개"><path d="M4 10.500h0M10.500 10.500h0M17 10.500h0"/></svg> 버튼을 누르고 <b>‘공유’</b>를 골라.<small>공유 <svg viewBox="0 0 19 21" role="img" aria-label="네모에서 화살표가 나오는"><path d="M6.500 5L9.500 2l3 3M9.500 2v11M5.500 8.500H3V19h13V8.500h-2.500"/></svg> 버튼이 바로 보이면 그걸 눌러.</small></span><span class="way">공유 <svg viewBox="0 0 19 21" role="img" aria-label="네모에서 화살표가 나오는"><path d="M6.500 5L9.500 2l3 3M9.500 2v11M5.500 8.500H3V19h13V8.500h-2.500"/></svg> 버튼을 눌러.<small>안 보이면 주소 옆의 <svg viewBox="0 0 21 21" role="img" aria-label="줄 세 개"><path d="M2.500 5h16M2.500 10.500h16M2.500 16h10"/></svg> 나 <svg class="dots" viewBox="0 0 21 21" role="img" aria-label="점 세 개"><path d="M4 10.500h0M10.500 10.500h0M17 10.500h0"/></svg> 안에 있어.</small></span></li><li><span class="way27 way26"><b>‘더 보기’</b> <svg viewBox="0 0 21 21" role="img" aria-label="아래 화살표"><path d="M5 8l5.500 5.500L16 8"/></svg> 를 누르고 <b>‘홈 화면에 추가’</b>를 골라.<small>‘더 보기’가 없으면 목록을 밀어 올려.</small></span><span class="way"><b>‘홈 화면에 추가’</b>를 골라.<small>안 보이면 목록을 밀어 올려.</small></span></li><li><span><b>‘추가’</b>를 누르고, 홈 화면에 생긴 <b>‘커다란 토벌’</b>을 열어. 거기서 받은 파일을 고르면 돼.</span></li></ol><p class="s">화면이 더 넓고, 게임과 기록도 오래 남아.</p><button class="low stay">그냥 여기서 열래</button></section>
-<section class="card" id="pick" hidden><h1></h1><p class="oops" hidden></p><p class="how">받은 압축 파일을 그대로 고르면 돼.<br>한 번만 고르면 다음부터는 바로 열려.</p><label id="choose">파일 고르기<input type="file" accept=".zip,.html,.htm,application/zip,application/x-zip-compressed,text/html"></label><button id="back" hidden>있던 게임 열기</button><p class="s">파일은 이 기기 안에서만 열려. 어디에도 보내지 않아.</p><details><summary>파일이 안 보여?</summary>카톡에서 받은 파일을 누르고, 공유 버튼에서 <b>‘파일에 저장’</b>을 골라. 그러면 여기서도 보여.</details></section>
+<section class="card" id="home" hidden><h1>먼저 홈 화면에 놓아 줘!</h1><p class="s had">이미 놓았으면 그 아이콘을 열어.</p><ol><li><span class="way27">주소 왼쪽의 <svg viewBox="0 0 21 21" role="img" aria-label="줄 세 개"><path d="M2.500 5h16M2.500 10.500h16M2.500 16h10"/></svg> 버튼을 누르고 <b>‘공유’</b>를 골라.<small>공유 <svg viewBox="0 0 19 21" role="img" aria-label="네모에서 화살표가 나오는"><path d="M6.500 5L9.500 2l3 3M9.500 2v11M5.500 8.500H3V19h13V8.500h-2.500"/></svg> 버튼이 바로 보이면 그걸 눌러.</small></span><span class="way26">주소 오른쪽의 <svg class="dots" viewBox="0 0 21 21" role="img" aria-label="점 세 개"><path d="M4 10.500h0M10.500 10.500h0M17 10.500h0"/></svg> 버튼을 누르고 <b>‘공유’</b>를 골라.<small>공유 <svg viewBox="0 0 19 21" role="img" aria-label="네모에서 화살표가 나오는"><path d="M6.500 5L9.500 2l3 3M9.500 2v11M5.500 8.500H3V19h13V8.500h-2.500"/></svg> 버튼이 바로 보이면 그걸 눌러.</small></span><span class="way">공유 <svg viewBox="0 0 19 21" role="img" aria-label="네모에서 화살표가 나오는"><path d="M6.500 5L9.500 2l3 3M9.500 2v11M5.500 8.500H3V19h13V8.500h-2.500"/></svg> 버튼을 눌러.<small>안 보이면 주소 옆의 <svg viewBox="0 0 21 21" role="img" aria-label="줄 세 개"><path d="M2.500 5h16M2.500 10.500h16M2.500 16h10"/></svg> 나 <svg class="dots" viewBox="0 0 21 21" role="img" aria-label="점 세 개"><path d="M4 10.500h0M10.500 10.500h0M17 10.500h0"/></svg> 안에 있어.</small></span></li><li><span class="way27 way26"><b>‘더 보기’</b> <svg viewBox="0 0 21 21" role="img" aria-label="아래 화살표"><path d="M5 8l5.500 5.500L16 8"/></svg> 를 누르고 <b>‘홈 화면에 추가’</b>를 골라.<small>‘더 보기’가 없으면 목록을 밀어 올려.</small></span><span class="way"><b>‘홈 화면에 추가’</b>를 골라.<small>안 보이면 목록을 밀어 올려.</small></span></li><li><span><b>‘추가’</b>를 누르고, 홈 화면에 생긴 <b>‘커다란 토벌’</b>을 열어. 거기서 <b>‘게임 받기’</b>를 누르면 돼.</span></li></ol><p class="s">화면이 더 넓고, 게임과 기록도 오래 남아.</p><button class="low stay">그냥 여기서 열래</button></section>
+<section class="card" id="pick" hidden><h1></h1><p class="oops" hidden></p><p class="how">한 번만 받으면 다음부터는 바로 열려.</p><p class="s sam"><span>홈 화면에 놓을 거면 크롬에서 열어 줘.</span> <span>기록은 브라우저마다 따로 남아.</span></p><button id="get">게임 받기</button><label id="choose">받은 파일 고르기<input type="file" accept=".zip,.html,.htm,application/zip,application/x-zip-compressed,text/html"></label><button id="back" hidden>있던 게임 열기</button><p class="s">파일은 이 기기 안에서만 열려. 어디에도 보내지 않아.</p><details><summary>파일이 안 보여?</summary>파일이 없어도 <b>‘게임 받기’</b>를 누르면 돼.</details></section>
 <section class="card" id="busy"><p>게임을 여는 중…</p><i></i><button class="low" id="stop" hidden>다른 파일 고르기</button></section>
 </main>
-<button id="other" hidden>다른 파일</button><p id="note" role="status" hidden></p><div id="edge"></div>
+<button id="other" hidden>다른 파일</button><button id="new" hidden></button><p id="note" role="status" hidden></p><div id="edge"></div>
 <script>
-// A door for phones that cannot open a page from a file: it takes the file the friend has got (the zip or the page in it), keeps it in the storage of this
-// browser and shows it in a frame of the same address. There is nothing of the game in here, and nothing leaves the phone. Works as one file; sw.js, the
+// A door for phones that cannot open a page from a file: it fetches the newest edition from the shelf beside it (game/), or takes the file the friend has got
+// (the zip or the page in it), keeps it in the storage of this browser and shows it in a frame of the same address. Nothing of the game is in here, and nothing leaves the phone. Works as one file; sw.js, the
 // manifest and the two pictures beside it add: opens without a net, a real icon.
 const $=id=>document.getElementById(id),UA=navigator.userAgent,HTML='text/html;charset=utf-8';
 const APPLE=/iPhone|iPad|iPod/.test(UA)||/Macintosh/.test(UA)&&navigator.maxTouchPoints>1,TOUCH=matchMedia('(pointer:coarse)').matches;
@@ -47,14 +47,15 @@ const SAFARI=/iPhone/.test(UA)?+/Version\/(\d+)/.exec(UA)?.[1]||0:0,WAY='way'+(S
 const INSIDE=/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV| Line\//i.test(UA);
 const WORDS={
  other:'이건 그 게임 파일이 아닌 것 같아. 받은 압축 파일을 골라 줘!',empty:'이 압축 파일 안에는 게임이 없어. 받은 파일이 맞는지 봐 줘!',
- old:'이건 컴퓨터에서만 되는 예전 게임이야. 휴대폰에서도 되는 새 파일을 보내 달라고 해 줘!',cut:'파일이 끝까지 오지 않았어. 다시 받아서 골라 줘!',
- packed:'압축이 잘 안 풀려. 파일 앱에서 압축 파일을 눌러 풀고, 안에 있는 ‘게임 시작’을 골라 줘!',gone:'넣어 둔 게임이 지워졌어. 파일을 다시 골라 줘!',
+ old:'이건 컴퓨터에서만 되는 예전 게임이야. ‘게임 받기’를 눌러 줘!',cut:'파일이 끝까지 오지 않았어. 다시 받아서 골라 줘!',
+ packed:'압축이 잘 안 풀려. 파일 앱에서 압축 파일을 눌러 풀고, 안에 있는 ‘게임 시작’을 골라 줘!',gone:'넣어 둔 게임이 지워졌어. 다시 받아 줘!',net:'받지 못했어. 인터넷을 확인하고 다시 눌러 줘!',
  halt:'지난번에 게임이 끝까지 열리지 않았어. 다른 앱을 닫고 다시 열어 봐!',
  phone:APPLE?'iOS가 오래돼서 게임을 열 수 없어. 설정의 ‘소프트웨어 업데이트’를 먼저 해 줘!':'브라우저가 오래돼서 게임을 열 수 없어. 새 버전으로 올려 줘!'};
-let frame=null,kept=null,hush=0;
+let frame=null,kept=null,hush=0,offered=false,fetching=null; // fetching: the way to end the download that is under way
+const got=new Map(); // whole pieces of a download that did not get to its end: the next try goes on from there
 
 function view(id){document.querySelector('main').hidden=!id;for(const v of document.querySelectorAll('.card'))v.hidden=v.id!==id}
-function pick(why){const o=document.querySelector('.oops'),again=why==='halt',first=again?'back':'choose',then=again?'choose':'back';$(first).className='go';$(then).className='low';$(first).after($(then));document.querySelector('#pick h1').textContent=again?'다시 열어 볼까?':'받은 파일을 골라 줘!';o.hidden=!why;o.textContent=WORDS[why]||WORDS.other;document.querySelector('.how').hidden=!!why;$('choose').hidden=why==='phone';$('back').hidden=!kept;$('other').hidden=true;view('pick')}
+function pick(why){const o=document.querySelector('.oops'),again=why==='halt',L=(again?['back','get','choose']:['get','choose','back']).map($);L.forEach((b,i)=>{b.className=i?'low':'go';if(i)L[i-1].after(b)});document.querySelector('#pick h1').textContent=again?'다시 열어 볼까?':'게임을 받아 줘!';o.hidden=!why;o.textContent=WORDS[why]||WORDS.other;document.querySelector('.how').hidden=!!why;$('get').hidden=$('choose').hidden=why==='phone';$('back').hidden=!kept&&!frame;document.querySelector('.sam').hidden=APP||!!kept||!/SamsungBrowser/.test(UA);$('other').hidden=$('new').hidden=true;view('pick')}
 function note(text){clearTimeout(hush);hush=0;$('note').textContent=text;$('note').hidden=false} // its nine seconds begin when the title stands: a slow phone needs longer than that to get there
 
 // one drawer in the browser's own storage
@@ -96,34 +97,55 @@ async function check(blob){
  if(!/id="whole"/.test(await text(blob,Math.max(0,blob.size-600),blob.size)))throw 'cut'
 }
 async function take(file){
- view('busy');$('stop').hidden=true;
+ $('busy').firstChild.textContent='게임을 여는 중…';view('busy');$('stop').hidden=true;
  try{
   const head=await part(file,0,4),page=new Blob([await(head.byteLength===4&&head.getUint32(0)===0x504b0304?unzip(file):file.arrayBuffer())],{type:HTML}); // its own bytes: Safari's engine keeps a piece of a chosen file as that file from its beginning
   await check(page);const safe=await keep(page);
   if(safe&&frame)return location.reload(); // the old game goes with all that it holds
-  kept=safe;show(safe||page);if(!safe)note('기기에 자리가 모자라서 넣어 두지 못했어. 다음에 열 때 파일을 다시 골라 줘.')
+  kept=safe;show(safe||page);if(!safe)note('기기에 자리가 모자라서 넣어 두지 못했어. 다음에 열 때 다시 받아 줘.')
  }catch(e){console.warn('no: '+e);pick(WORDS[e]?e:'other')}
 }
+
+// The newest edition: game/version.json = {"v":"1.8","say":"…","size":bytes,"zip":["…1","…2"]}, the zip in pieces because that place takes no big files (door/GAME.md)
+const older=(a,b)=>{a=a.split('.');b=b.split('.');for(let i=0;i<3;i++){const d=(+a[i]||0)-(+b[i]||0);if(d)return d<0}return false};
+async function newest(signal=AbortSignal.timeout?.(9000)){const r=await fetch('game/version.json',{cache:'no-store',signal});if(!r.ok)throw 'net';const d=await r.json();if(!/^\d{1,3}(\.\d{1,3}){1,2}$/.test(d?.v)||!(d.size>0)||!Array.isArray(d.zip)||!d.zip.every(n=>/^[\w.-]+$/.test(n)))throw 'net';return d}
+// Also called by the game in the frame (mods/news.js). What is there stays until the new one is whole
+async function getGame(){
+ if(fetching)return;const stop=fetching=new AbortController,b=$('busy'),lamp=navigator.wakeLock?.request('screen').catch(()=>null);let late=0,have=0; // the screen stays on: a phone that locks itself cuts the download
+ const far=n=>{b.firstChild.textContent='게임을 받는 중… '+n+'%';b.style.setProperty('--p',n+'%')},more=n=>far(Math.min(99,Math.floor((have+=n)/size*100))),alive=(s=20)=>{clearTimeout(late);late=setTimeout(()=>stop.abort(),s*1000)};let size=1;
+ if(document.fullscreenElement)document.exitFullscreen().catch(()=>{}); // a game that has the whole screen would hide all this
+ far(0);$('other').hidden=$('new').hidden=true;$('stop').textContent='그만 받기';b.classList.add('part');view('busy');$('stop').hidden=false;
+ try{
+  alive(9);const d=await newest(stop.signal);size=d.size;for(const n of got.keys())if(!d.zip.includes(n))got.delete(n);
+  for(const n of d.zip){if(got.has(n)){more(got.get(n).size);continue}alive();const r=await fetch('game/'+n,{signal:stop.signal}),L=[];if(!r.ok)throw 'net';for(const read=r.body.getReader();;){const {done,value}=await read.read();alive();if(done)break;L.push(value);more(value.length)}got.set(n,new Blob(L))}
+  const all=new Blob(d.zip.map(n=>got.get(n)));got.clear();if(all.size!==size)throw 'net';clearTimeout(late);b.classList.remove('part');await take(all)
+ }catch(e){console.warn('not fetched: '+e);if(stop.signal.reason!=='me')pick('net');else frame?back():pick()}finally{clearTimeout(late);b.classList.remove('part');$('stop').textContent='다른 파일 고르기';fetching=null;lamp?.then(l=>l?.release())}
+}
+// A file from before 1.7 does not ask for a newer one by itself: the door does it, with a button of its own
+async function offer(d){const v=/\d+(\.\d+)+/.exec(d.querySelector('.t-ver')?.textContent||'')?.[0];if(v&&kept&&older(v,'1.7'))try{const n=await newest();if(older(v,n.v)){$('new').textContent='새 버전 '+n.v+' 받기';offered=true}}catch{}}
 
 // The notch: env() is 0 inside a frame in some browsers, so the game gets the numbers from here
 function edges(){try{const c=getComputedStyle($('edge')),s=frame.contentDocument.documentElement.style;s.setProperty('--sl',c.paddingLeft);s.setProperty('--sr',c.paddingRight);s.setProperty('--st',c.paddingTop);s.setProperty('--sb',c.paddingBottom)}catch{}}
 for(const n of ['resize','orientationchange'])addEventListener(n,()=>{edges();setTimeout(edges,350)});
 
+const off=t=>!t||t.hidden||/\bgo\b/.test(t.className); // the two buttons of the door stand on the title of the game and nowhere else
+function back(){const t=frame.contentDocument?.getElementById('title');view(t?'':'busy');$('other').hidden=off(t);$('new').hidden=off(t)||!offered;frame.focus()}
+
 function show(blob){
  frame?.remove();const own=frame=document.createElement('iframe');own.title='게임';own.allow='autoplay; fullscreen; screen-wake-lock; web-share';own.src=URL.createObjectURL(blob);document.body.prepend(own);
- view('busy');$('busy').firstChild.textContent='게임을 여는 중…';setTimeout(()=>$('stop').hidden=false,6000);
+ view('busy');$('busy').firstChild.textContent='게임을 여는 중…';offered=false;setTimeout(()=>{if(!fetching)$('stop').hidden=false},6000);
  try{localStorage.door=+(localStorage.door||0)+1}catch{} // back to 0 when the game's title stands: a phone that gives up on the way must not try for ever
  const wait=()=>{
   if(frame!==own)return;const d=own.contentDocument,t=d?.getElementById('title');if(!t)return setTimeout(wait,60);
   edges();view('');own.focus();
-  const b=$('other'),look=()=>{b.hidden=t.hidden||/\bgo\b/.test(t.className);if(b.hidden)$('note').hidden=true;if(/ready/.test(t.className)){if(!hush&&!$('note').hidden)hush=setTimeout(()=>$('note').hidden=true,9000);try{localStorage.door=0}catch{}const s=d.querySelector('.t-full'),r=s?.getBoundingClientRect();b.classList.toggle('under',!!r?.width&&r.left<130)}};
+  let asked=false;const b=$('other'),look=()=>{if(!document.querySelector('main').hidden)return;b.hidden=off(t);$('new').hidden=b.hidden||!offered;if(b.hidden)$('note').hidden=true;if(/ready/.test(t.className)){if(!asked){asked=true;offer(d).then(look)}if(!hush&&!$('note').hidden)hush=setTimeout(()=>$('note').hidden=true,9000);try{localStorage.door=0}catch{}const s=d.querySelector('.t-full'),r=s?.getBoundingClientRect();b.classList.toggle('under',!!r?.width&&r.left<130)}};
   new own.contentWindow.MutationObserver(look).observe(t,{attributes:true});addEventListener('resize',()=>setTimeout(look,60));look()
  };wait()
 }
 
 document.querySelector('input').onchange=e=>{const f=e.target.files[0];if(f)take(f).finally(()=>e.target.value='')};
-for(const b of document.querySelectorAll('.stay'))b.onclick=()=>pick();$('other').onclick=$('stop').onclick=()=>pick();
-$('back').onclick=()=>{if(!frame)return show(kept);const t=frame.contentDocument?.getElementById('title');view(t?'':'busy');$('other').hidden=!t;frame.focus()};
+for(const b of document.querySelectorAll('.stay'))b.onclick=()=>pick();$('other').onclick=()=>pick();$('stop').onclick=()=>fetching?fetching.abort('me'):pick();$('get').onclick=$('new').onclick=()=>getGame();
+$('back').onclick=()=>frame?back():show(kept);
 $('out').href='kakaotalk://web/openExternal?url='+encodeURIComponent(location.href);$('out').hidden=!/KAKAOTALK/i.test(UA);if(!APPLE)document.querySelector('.b').textContent='다른 브라우저';for(const w of document.querySelectorAll('[class^=way]'))w.hidden=!w.classList.contains(WAY);
 if(isSecureContext)navigator.serviceWorker?.register('sw.js').catch(()=>{});
 
