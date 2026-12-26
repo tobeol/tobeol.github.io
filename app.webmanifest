@@ -1,2 +1,2 @@
-{"name":"모험판","short_name":"모험판","lang":"ko","start_url":"./","scope":"./","display":"fullscreen","orientation":"landscape","background_color":"#3b3260","theme_color":"#3b3260",
+{"name":"커다란 토벌","short_name":"커다란 토벌","lang":"ko","start_url":"./","scope":"./","display":"fullscreen","orientation":"landscape","background_color":"#3b3260","theme_color":"#3b3260",
 "icons":[{"src":"hero-180.png","sizes":"180x180","type":"image/png"},{"src":"hero-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"hero-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
